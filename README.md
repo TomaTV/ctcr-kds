@@ -39,6 +39,18 @@ npm run lint
 npm run format
 ```
 
+## Utiliser l'appli
+
+Ouvrir http://localhost:3000 et saisir un code :
+
+| Code | Rôle | Page |
+| --- | --- | --- |
+| `1111` | Salle | `/salle` : choisir une table, ajouter les plats, envoyer en cuisine |
+| `2222` | Cuisine | `/cuisine` : tickets par table, filtre par poste, Lancer › Prêt › Servi |
+| `3333` | Admin | `/admin` : temps de préparation et stock par plat, accès salle et cuisine |
+
+Chaque appareil ouvre une session Supabase anonyme ; le code la rattache à un restaurant et un rôle (table `sessions_acces`). Les codes sont stockés chiffrés dans `acces`, ceux de démo sont posés par `seed.sql`.
+
 ## Accès à Supabase
 
 Projet Supabase « CTCR », ref `gnrwqgxqhbwoazvzsjme`, région eu-west-1. Une seule base partagée pour le dev et la démo. Pas besoin de compte Supabase : tout passe par le `.env.local`.
@@ -48,7 +60,7 @@ Projet Supabase « CTCR », ref `gnrwqgxqhbwoazvzsjme`, région eu-west-1. Une s
 Tout le schéma est versionné dans `supabase/` :
 
 - `migrations/` : une migration par changement, jamais modifiée une fois appliquée
-- `seed.sql` : la « Brasserie de démo », 15 tables et 12 plats
+- `seed.sql` : la « Pizzeria de démo », 15 tables et 17 plats (carte italienne)
 
 | Table | Rôle |
 | --- | --- |
@@ -57,10 +69,12 @@ Tout le schéma est versionné dans `supabase/` :
 | `tables_salle` | Tables de la salle |
 | `commandes` | Une commande envoyée en cuisine, avec l'heure de service visée |
 | `lignes` | Un plat d'une commande : quantité, statut, heure de lancement |
+| `acces` | Codes PIN par restaurant et par rôle |
+| `sessions_acces` | Appareil connecté : restaurant et rôle |
 
 `envoyer_commande(table_id, items)` envoie une commande en une seule transaction : vérifie et déduit le stock (refus si rupture), puis calcule l'heure de lancement de chaque plat. La règle est la même que `src/lib/timing.js` : heure de service = maintenant + préparation la plus longue, chaque plat démarre à cette heure moins son propre temps.
 
-Les règles d'accès (RLS) sont activées sur toutes les tables, sans policy pour l'instant : l'accès par code PIN reste à poser.
+Règles d'accès (RLS) : sans code, rien n'est visible. La salle et l'admin envoient les commandes, la cuisine et l'admin changent le statut des plats, seul l'admin modifie la carte et le stock. Le projet n'accorde aucun droit par défaut aux rôles de l'API : chaque `grant` est écrit dans les migrations.
 
 ### Modifier le schéma
 
