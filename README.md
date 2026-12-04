@@ -27,10 +27,9 @@ Créer `.env.local` à la racine (le fichier n'est jamais commité) :
 NEXT_PUBLIC_SUPABASE_URL=https://gnrwqgxqhbwoazvzsjme.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_7ruzMyqu8lpQalmdPZPlBQ_tg2id3DO
 SUPABASE_SECRET_KEY=
-DATABASE_URL=
 ```
 
-`SUPABASE_SECRET_KEY` et `DATABASE_URL` : les demander à Thomas en message privé. Ils donnent un accès complet à la base, ils ne vont ni dans le code ni dans ce README.
+`SUPABASE_SECRET_KEY` : une fois invité sur Supabase (voir plus bas), la copier depuis Project Settings › API Keys › Secret keys. Elle donne un accès complet à la base : jamais dans le code ni dans ce README.
 
 ```bash
 npm run dev      # http://localhost:3000
@@ -52,7 +51,7 @@ npx supabase login
 npx supabase link --project-ref gnrwqgxqhbwoazvzsjme
 ```
 
-Le mot de passe de la base est demandé au `link` : le demander à Thomas.
+Pas besoin du mot de passe de la base : la CLI passe par ton compte Supabase. S'il est demandé, appuyer sur Entrée.
 
 ## Base de données
 
