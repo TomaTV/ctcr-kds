@@ -27,9 +27,10 @@ Créer `.env.local` à la racine (le fichier n'est jamais commité) :
 NEXT_PUBLIC_SUPABASE_URL=https://gnrwqgxqhbwoazvzsjme.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=sb_publishable_7ruzMyqu8lpQalmdPZPlBQ_tg2id3DO
 SUPABASE_SECRET_KEY=
+DATABASE_URL=
 ```
 
-`SUPABASE_SECRET_KEY` : une fois invité sur Supabase (voir plus bas), la copier depuis Project Settings › API Keys › Secret keys. Elle donne un accès complet à la base : jamais dans le code ni dans ce README.
+Le `.env.local` complet est partagé dans l'espace privé du groupe, page Backend. `SUPABASE_SECRET_KEY` et `DATABASE_URL` donnent un accès complet à la base : jamais dans le code ni dans ce README.
 
 ```bash
 npm run dev      # http://localhost:3000
@@ -40,18 +41,7 @@ npm run format
 
 ## Accès à Supabase
 
-Projet Supabase « CTCR », ref `gnrwqgxqhbwoazvzsjme`, région eu-west-1. Une seule base partagée pour le dev et la démo.
-
-**Tableau de bord (tables, données, SQL)** : Thomas t'invite depuis supabase.com › Organization settings › Team › Invite member. Accepte le mail, le projet CTCR apparaît dans ton tableau de bord.
-
-**CLI (migrations)** :
-
-```bash
-npx supabase login
-npx supabase link --project-ref gnrwqgxqhbwoazvzsjme
-```
-
-Pas besoin du mot de passe de la base : la CLI passe par ton compte Supabase. S'il est demandé, appuyer sur Entrée.
+Projet Supabase « CTCR », ref `gnrwqgxqhbwoazvzsjme`, région eu-west-1. Une seule base partagée pour le dev et la démo. Pas besoin de compte Supabase : tout passe par le `.env.local`.
 
 ## Base de données
 
@@ -76,7 +66,8 @@ Les règles d'accès (RLS) sont activées sur toutes les tables, sans policy pou
 
 ```bash
 npx supabase migration new nom_du_changement   # crée supabase/migrations/<date>_nom_du_changement.sql
-npx supabase db push --remote                  # applique les migrations en attente
+npm run db:push -- --dry-run                   # montre ce qui sera appliqué
+npm run db:push                                # applique les migrations en attente
 ```
 
 La base est partagée : prévenir l'autre dev avant un `db push`.
