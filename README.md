@@ -95,3 +95,31 @@ La base est partagée : prévenir l'autre dev avant un `db push`.
 ## Couleurs
 
 Les tokens sont dans `src/app/globals.css` (palette provisoire, issue du Figma). Les couleurs de statut n'atteignent le contraste AAA (7:1) que sur fond noir : sur fond crème, les utiliser en fond avec du texte noir. Un statut n'est jamais indiqué par la couleur seule : toujours une icône et un libellé.
+
+## État du projet
+
+Fait :
+
+- Accès par code PIN, règles d'accès (RLS) testées rôle par rôle
+- Salle : prise de commande par table, plats en rupture bloqués en direct
+- Cuisine : tickets par table, filtre par poste, statuts En attente › À lancer › En retard (2 min) › En cours › Prêt › Servi, mise à jour en temps réel
+- Admin : temps de préparation et stock par plat
+- `envoyer_commande` : déduction du stock et heure de lancement de chaque plat, en une transaction
+- Carte de démo italienne (17 plats)
+
+À faire, dans l'ordre :
+
+1. Stock par ingrédient : tables `ingredients` et `fiches` (quantité par portion), portions possibles par plat, déduction des ingrédients à l'envoi. Spec en discussion, ne pas commencer sans validation de Thomas.
+2. Simulateur de rush : bouton dans l'admin et `npm run simulate`, qui envoient de fausses commandes en continu
+3. Icône + libellé pour chaque statut et chaque poste (accessibilité : jamais la couleur seule)
+4. PWA (manifest, plein écran, écran toujours allumé) et déploiement Vercel
+5. Vérifier le rendu sur tablette et à 390 px de large
+
+## Pièges connus
+
+- **Droits** : le projet Supabase n'accorde aucun droit par défaut, même à la clé secrète. Toute nouvelle table a besoin de son `grant ... to authenticated` (et `service_role`) dans la migration, en plus de ses policies RLS. Symptôme : `permission denied for table`.
+- **Migrations** : ne jamais modifier une migration déjà appliquée, en créer une nouvelle. `npm run db:push` demande `-- --yes` pour appliquer réellement.
+- **Base partagée** : dev et démo sont la même base. Un test qui écrit doit nettoyer derrière lui.
+- **Next.js 16** : certaines API ont changé, voir `AGENTS.md` et `node_modules/next/dist/docs/`. `new Date()` au rendu casse le build (prérendu) : le mettre dans un état rempli après chargement.
+- **ESLint** (`react-hooks/set-state-in-effect`) : pour charger des données dans un `useEffect`, appeler `supabase...then(...)` et faire les `setState` dans le `then`, comme dans `src/app/salle/page.js`.
+- **Couleurs** : sur fond crème, les couleurs de statut servent de fond avec du texte noir, jamais de couleur de texte (contraste insuffisant).
