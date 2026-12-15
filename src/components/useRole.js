@@ -14,7 +14,8 @@ export function useRole(roles) {
       .select("role")
       .maybeSingle()
       .then(({ data, error }) => {
-        if (error || !data || !roles.includes(data.role)) router.replace("/");
+        if (error || !data || !roles.includes(data.role))
+          router.replace("/connexion");
         else setRole(data.role);
       });
   }, [router, roles]);

@@ -1,18 +1,77 @@
 @import "tailwindcss";
+@import "../../brand/tokens.css";
+
+@theme inline {
+  --font-sans: var(--lp-font-sans);
+  --font-marque: var(--lp-font-marque);
+  /* Temporaire : les pages de l'app passent en Jua à la refonte. */
+  --font-display: var(--font-fraunces), Georgia, serif;
+  --font-mono: var(--lp-font-mono);
+
+  --color-creme: var(--lp-creme);
+  --color-noir: var(--lp-noir);
+  --color-safran: var(--lp-safran);
+  --color-statut-ok: var(--lp-statut-ok);
+  --color-statut-bientot: var(--lp-statut-bientot);
+  --color-statut-retard: var(--lp-statut-retard);
+
+  --radius-sm: var(--lp-rayon-chip);
+  --radius-md: var(--lp-rayon-touche);
+  --radius-lg: var(--lp-rayon-carte);
+  --radius-xl: var(--lp-rayon-panneau);
+  --radius-2xl: var(--lp-rayon-panneau);
+}
 
 @theme {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-rise-late: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  --animate-rise-later: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
 
-  --color-creme: #f7f3ea;
-  --color-noir: #121212;
-  --color-safran: #e8b32e;
-  --color-statut-ok: #41b45d;
-  --color-statut-bientot: #f0b43c;
-  --color-statut-retard: #ed7e81;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--color-creme);
-  color: var(--color-noir);
+  background: var(--lp-fond);
+  color: var(--lp-encre);
+}
+
+:focus-visible {
+  outline: var(--lp-focus-epaisseur) solid var(--lp-focus);
+  outline-offset: var(--lp-focus-decalage);
+}
+
+.sur-noir :focus-visible {
+  outline-color: var(--lp-focus-sombre);
+}
+
+::selection {
+  background: var(--lp-accent);
+  color: var(--lp-sur-accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

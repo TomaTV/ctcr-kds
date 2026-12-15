@@ -1,0 +1,206 @@
+/*
+ * La Passe — Design tokens (v2, grand format)
+ * Source unique : brand/tokens.css
+ * Utilisé par brand/index.html, brand/components.css et par l'app
+ * (src/app/globals.css).
+ *
+ * Deux polices seulement :
+ *   Jua     → titres, chiffres clés, voix de marque. Jamais d'accent :
+ *             la police n'a pas de glyphes accentués (ni œ, « », ·, ×, —, …, ’).
+ *   Archivo → toute l'interface, accents normaux.
+ *
+ * Contraste AAA (texte normal : ≥ 7:1) :
+ *   crème / noir     16,92:1
+ *   safran / noir     9,74:1
+ *   noir / statut-ok  7,06:1
+ *   noir / bientôt   10,08:1
+ *   noir / retard     7,05:1
+ * Sur fond crème, un statut s'utilise toujours en fond avec du texte noir.
+ * Sur fond noir, la couleur de statut peut être utilisée en texte.
+ */
+
+:root {
+  /* ── Palette de marque (Figma) ─────────────────────────────── */
+  --lp-creme: #f7f3ea;
+  --lp-noir: #121212;
+  --lp-safran: #e8b32e;
+  --lp-blanc: #ffffff;
+
+  /* ── Statuts ───────────────────────────────────────────────── */
+  --lp-statut-ok: #41b45d;
+  --lp-statut-bientot: #f0b43c;
+  --lp-statut-retard: #ed7e81;
+
+  /* ── Rôles sémantiques ─────────────────────────────────────── */
+  --lp-fond: var(--lp-creme);
+  --lp-fond-sombre: var(--lp-noir);
+  --lp-encre: var(--lp-noir);
+  --lp-encre-inverse: var(--lp-creme);
+  --lp-surface: var(--lp-blanc);
+  --lp-accent: var(--lp-safran);
+  --lp-sur-accent: var(--lp-noir);
+  --lp-bordure: var(--lp-noir);
+  --lp-bordure-inverse: var(--lp-creme);
+  --lp-focus: var(--lp-noir);
+  --lp-focus-sombre: var(--lp-safran);
+
+  --lp-statut-ok-texte: var(--lp-noir);
+  --lp-statut-bientot-texte: var(--lp-noir);
+  --lp-statut-retard-texte: var(--lp-noir);
+
+  /* ── Typographie ───────────────────────────────────────────── */
+  /* Jua : voix de marque, trois usages au maximum par écran (logo, titre
+     d'écran, numéro de table). Jamais d'accent : la police n'a pas de
+     glyphes accentués (ni œ, « », ·, ×, —, …, ’). */
+  --lp-font-marque:
+    var(--font-jua, "Jua"), var(--font-archivo, "Archivo"), ui-sans-serif,
+    system-ui, sans-serif;
+  /* Archivo : toute l'interface. */
+  --lp-font-sans:
+    var(--font-archivo, "Archivo"), ui-sans-serif, system-ui, sans-serif;
+  --lp-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --lp-graisse-normal: 400;
+  --lp-graisse-medium: 500;
+  --lp-graisse-semi: 600;
+  --lp-graisse-gras: 700;
+  --lp-graisse-fort: 800;
+
+  /* Échelle modulaire : un cran = +25 % (format mobile par défaut) */
+  --lp-texte-xs: 0.875rem; /* 14 : micro-libellés */
+  --lp-texte-sm: 1rem; /* 16 : texte secondaire */
+  --lp-texte-base: 1.125rem; /* 18 : corps de texte */
+  --lp-texte-lg: 1.375rem; /* 22 : listes, boutons */
+  --lp-texte-xl: 1.75rem; /* 28 : noms de plats, gros boutons */
+  --lp-texte-2xl: 2.25rem; /* 36 : titres de carte */
+  --lp-texte-3xl: 2.75rem; /* 44 : titres de section */
+  --lp-texte-4xl: 3.5rem; /* 56 : titres d'écran */
+
+  --lp-interligne-serre: 1;
+  --lp-interligne-titre: 1.15;
+  --lp-interligne-normal: 1.5;
+  --lp-interligne-detendu: 1.6;
+
+  --lp-interlettrage-serre: -0.01em;
+  --lp-interlettrage-caps: 0.14em;
+
+  /* ── Touches : tailles minimales des cibles tactiles ────────── */
+  --lp-touche-sm: 3.5rem; /* 56 : actions secondaires */
+  --lp-touche-md: 4rem; /* 64 : actions courantes */
+  --lp-touche-lg: 5rem; /* 80 : actions principales */
+  --lp-touche-xl: 6rem; /* 96 : validation, touches du pavé PIN */
+
+  /* ── Icônes ────────────────────────────────────────────────── */
+  --lp-ico-sm: 1.25rem; /* 20 */
+  --lp-ico-md: 1.75rem; /* 28 */
+  --lp-ico-lg: 2.5rem; /* 40 */
+  --lp-ico-xl: 3.5rem; /* 56 */
+  --lp-trait: 2;
+
+  /* ── Espacements (base 4 px) ───────────────────────────────── */
+  --lp-espace-1: 0.25rem;
+  --lp-espace-2: 0.5rem;
+  --lp-espace-3: 0.75rem;
+  --lp-espace-4: 1rem;
+  --lp-espace-5: 1.25rem;
+  --lp-espace-6: 1.5rem;
+  --lp-espace-8: 2rem;
+  --lp-espace-10: 2.5rem;
+  --lp-espace-12: 3rem;
+  --lp-espace-16: 4rem;
+  --lp-espace-20: 5rem;
+  --lp-espace-24: 6rem;
+
+  /* ── Mise en page ──────────────────────────────────────────── */
+  --lp-largeur-contenu: 72rem;
+  --lp-largeur-mobile: 23.5rem; /* 376 : largeur utile d'un écran 390 */
+  --lp-largeur-tablette: 48rem; /* 768 : colonne de contenu tablette */
+  --lp-hauteur-entete: 5rem;
+
+  /* ── Bordures et rayons ────────────────────────────────────── */
+  /* Langage de formes : une commande est un rectangle arrondi, un filtre
+     est une pilule, un statut est une étiquette. */
+  --lp-bordure-epaisseur: 2px;
+  --lp-bordure-forte: 3px;
+  --lp-bordure-style: 2px solid var(--lp-noir);
+  --lp-bordure-style-forte: 3px solid var(--lp-noir);
+  --lp-bordure-style-inverse: 2px solid var(--lp-creme);
+
+  --lp-rayon-chip: 0.5rem; /* 8 : statuts, étiquettes */
+  --lp-rayon-touche: 0.75rem; /* 12 : boutons, touches, champs */
+  --lp-rayon-carte: 1rem; /* 16 : cartes, tickets */
+  --lp-rayon-panneau: 1.25rem; /* 20 : grands panneaux */
+  --lp-rayon-full: 999px; /* filtres, compteurs */
+
+  /* ── Ombres dures ──────────────────────────────────────────── */
+  --lp-ombre-sm: 4px 4px 0 0 var(--lp-noir);
+  --lp-ombre-md: 6px 6px 0 0 var(--lp-noir);
+  --lp-ombre-lg: 8px 8px 0 0 var(--lp-noir);
+  --lp-ombre-accent: 10px 10px 0 0 var(--lp-safran);
+
+  /* ── Focus ─────────────────────────────────────────────────── */
+  --lp-focus-epaisseur: 4px;
+  --lp-focus-decalage: 4px;
+
+  /* ── Mouvement ─────────────────────────────────────────────── */
+  --lp-duree-rapide: 120ms;
+  --lp-duree-base: 220ms;
+  --lp-courbe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ── Formats ───────────────────────────────────────────────────
+   Trois formats, une seule échelle. La taille du texte suit la distance de
+   lecture (ISO 9241-306 : distance ≈ 165 × hauteur de capitale) :
+     mobile    téléphone à 40 cm     corps 18 px
+     tablette  tablette à 50 cm      corps 22 px   (automatique dès 768 px)
+     cuisine   écran fixé à 1 m      corps 36 px   (opt-in)
+*/
+
+/* Format tablette : automatique à partir de 768 px de large */
+@media (min-width: 48rem) {
+  :root {
+    --lp-texte-xs: 1rem; /* 16 */
+    --lp-texte-sm: 1.125rem; /* 18 */
+    --lp-texte-base: 1.375rem; /* 22 */
+    --lp-texte-lg: 1.75rem; /* 28 */
+    --lp-texte-xl: 2.25rem; /* 36 */
+    --lp-texte-2xl: 2.75rem; /* 44 */
+    --lp-texte-3xl: 3.5rem; /* 56 */
+    --lp-texte-4xl: 4.5rem; /* 72 */
+  }
+}
+
+/* Formats explicites : posés sur un conteneur, ils remplacent la règle
+   automatique (cadres de la planche, écrans de l'app). */
+[data-format="mobile"] {
+  --lp-texte-xs: 0.875rem;
+  --lp-texte-sm: 1rem;
+  --lp-texte-base: 1.125rem;
+  --lp-texte-lg: 1.375rem;
+  --lp-texte-xl: 1.75rem;
+  --lp-texte-2xl: 2.25rem;
+  --lp-texte-3xl: 2.75rem;
+  --lp-texte-4xl: 3.5rem;
+}
+
+[data-format="tablette"] {
+  --lp-texte-xs: 1rem;
+  --lp-texte-sm: 1.125rem;
+  --lp-texte-base: 1.375rem;
+  --lp-texte-lg: 1.75rem;
+  --lp-texte-xl: 2.25rem;
+  --lp-texte-2xl: 2.75rem;
+  --lp-texte-3xl: 3.5rem;
+  --lp-texte-4xl: 4.5rem;
+}
+
+[data-format="cuisine"] {
+  --lp-texte-xs: 1.375rem;
+  --lp-texte-sm: 1.75rem;
+  --lp-texte-base: 2.25rem;
+  --lp-texte-lg: 2.75rem;
+  --lp-texte-xl: 3.5rem;
+  --lp-texte-2xl: 4.5rem;
+  --lp-texte-3xl: 5.5rem;
+  --lp-texte-4xl: 6.5rem;
+}
