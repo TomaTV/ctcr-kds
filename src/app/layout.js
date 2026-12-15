@@ -1,16 +1,9 @@
-import { Archivo, Fraunces, Jua } from "next/font/google";
+import { Archivo, Jua } from "next/font/google";
 import "./globals.css";
 
 const archivo = Archivo({
   variable: "--font-archivo",
   subsets: ["latin"],
-  display: "swap",
-});
-
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
-  subsets: ["latin"],
-  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -32,7 +25,7 @@ export default function RootLayout({ children }) {
     <html
       lang="fr"
       data-scroll-behavior="smooth"
-      className={`${archivo.variable} ${fraunces.variable} ${jua.variable} h-full antialiased`}
+      className={`${archivo.variable} ${jua.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col font-sans">{children}</body>
     </html>

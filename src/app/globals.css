@@ -4,8 +4,6 @@
 @theme inline {
   --font-sans: var(--lp-font-sans);
   --font-marque: var(--lp-font-marque);
-  /* Temporaire : les pages de l'app passent en Jua à la refonte. */
-  --font-display: var(--font-fraunces), Georgia, serif;
   --font-mono: var(--lp-font-mono);
 
   --color-creme: var(--lp-creme);
@@ -22,21 +20,40 @@
   --radius-2xl: var(--lp-rayon-panneau);
 }
 
-@theme {
-  --animate-rise: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-rise-late: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
-  --animate-rise-later: rise 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(14px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
+/* Échelle typographique du design system. Les classes text-* de Tailwind
+   restent inchangées tant que les écrans salle, cuisine et admin ne sont pas
+   refaits. */
+@utility lp-texte-xs {
+  font-size: var(--lp-texte-xs);
+  line-height: 1.5;
+}
+@utility lp-texte-sm {
+  font-size: var(--lp-texte-sm);
+  line-height: 1.5;
+}
+@utility lp-texte-base {
+  font-size: var(--lp-texte-base);
+  line-height: 1.5;
+}
+@utility lp-texte-lg {
+  font-size: var(--lp-texte-lg);
+  line-height: 1.35;
+}
+@utility lp-texte-xl {
+  font-size: var(--lp-texte-xl);
+  line-height: 1.25;
+}
+@utility lp-texte-2xl {
+  font-size: var(--lp-texte-2xl);
+  line-height: 1.15;
+}
+@utility lp-texte-3xl {
+  font-size: var(--lp-texte-3xl);
+  line-height: 1.15;
+}
+@utility lp-texte-4xl {
+  font-size: var(--lp-texte-4xl);
+  line-height: 1.05;
 }
 
 html {

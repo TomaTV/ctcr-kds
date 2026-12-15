@@ -128,11 +128,11 @@ Fait :
 - Admin : temps de préparation et stock par plat
 - `envoyer_commande` : déduction du stock et heure de lancement de chaque plat, en une transaction
 - Carte de démo italienne (17 plats)
-- Design system v2, landing et connexion (première version)
+- Design system v2, landing et connexion refaites avec le design system (pavé PIN partagé dans `src/components/CodePin.js`)
 
 À faire, dans l'ordre :
 
-1. Refonte des écrans (landing, connexion, salle, cuisine, admin) avec le design system v2
+1. Refonte des écrans salle, cuisine et admin avec le design system v2
 2. Code PIN par personne : table `personnel`, session rattachée à une personne
 3. Simulateur de rush : bouton dans l'admin et `npm run simulate`, qui envoient de fausses commandes en continu
 4. PWA (manifest, plein écran, écran toujours allumé) et déploiement Vercel
