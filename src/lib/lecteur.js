@@ -1,7 +1,7 @@
 // Lit une séquence vidéo image par image, dans les deux sens, au rythme du
 // défilement. La vidéo est découpée en groupes de `groupe` images, chacun
 // décodable seul : on garde décodés le groupe affiché et son voisin.
-const GARDES = 2;
+const GARDES = 3;
 
 export async function creerLecteur({ film, chemin, surImage }) {
   const codec = await choisirCodec(film);
@@ -86,14 +86,17 @@ function lecteurVideo({ film, codec, chemin, surImage }) {
     while (!fini) {
       const g = Math.floor(voulue / groupe);
       // Défilement très rapide : la première image du groupe suffit.
-      const presse = vitesse > groupe;
+      const presse = vitesse > groupe * 4;
       const manque = (k, n) =>
         charge(k, n) && (groupes.get(k)?.decodees ?? 0) < n;
       let cible = null;
       if (presse && manque(g, 1)) cible = [g, 1];
       else if (!presse && manque(g, taille(g))) cible = [g, taille(g)];
-      else if (!presse && manque(g + sens, taille(g + sens)))
-        cible = [g + sens, taille(g + sens)];
+      else if (!presse) {
+        // Deux groupes d'avance dans le sens du défilement.
+        const k = [g + sens, g + 2 * sens].find((k) => manque(k, taille(k)));
+        if (k !== undefined) cible = [k, taille(k)];
+      }
       if (!cible) break;
       for (const [k, { images }] of groupes)
         if (Math.abs(k - g) >= GARDES && k !== cible[0]) {
