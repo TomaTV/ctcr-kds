@@ -50,7 +50,9 @@ export function Tournant() {
   useGSAP(
     () => {
       const calme = matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const etat = { t: calme ? 0.2 : 0, pose: 0, ouvre: 0 };
+      // `avance` : part des images jouées, de 0 à 1. Les images sont rendues à pas
+      // visuel constant, le défilement les parcourt donc régulièrement.
+      const etat = { avance: calme ? 0.02 : 0, pose: 0, ouvre: 0 };
       const ctx = toile.current.getContext("2d", { alpha: false });
       const melange = gsap.utils.interpolate;
       let format = null;
@@ -107,17 +109,13 @@ export function Tournant() {
         peindre();
       };
 
-      const jouer = () => {
+      const image = () => {
         const { temps } = FILM[format ?? "paysage"];
-        // Recherche de l'image la plus proche de l'instant demandé.
-        let a = 0;
-        let b = temps.length - 1;
-        while (b - a > 1) {
-          const m = (a + b) >> 1;
-          if (temps[m] <= etat.t) a = m;
-          else b = m;
-        }
-        lecteur?.demander(etat.t - temps[a] < temps[b] - etat.t ? a : b);
+        return Math.round(etat.avance * (temps.length - 1));
+      };
+
+      const jouer = () => {
+        lecteur?.demander(image());
         sale = true;
       };
 
@@ -141,7 +139,13 @@ export function Tournant() {
 
       const mesurer = () => {
         const { clientWidth, clientHeight } = toile.current;
-        const dpr = Math.min(devicePixelRatio, 2);
+        // Inutile de dessiner plus fin que le film.
+        const large = clientWidth / clientHeight < 0.9 ? "portrait" : "paysage";
+        const dpr = Math.min(
+          devicePixelRatio,
+          2,
+          Math.max(1, FILM[large].largeur / clientWidth),
+        );
         toile.current.width = Math.round(clientWidth * dpr);
         toile.current.height = Math.round(clientHeight * dpr);
         ctx.fillStyle = "#fff";
@@ -181,25 +185,34 @@ export function Tournant() {
           defaults: { ease: "none" },
           onUpdate() {
             const t = this.time();
+            // Instant du film affiché, pour caler les textes sur l'image.
+            const vu =
+              t < FIN
+                ? FILM[format ?? "paysage"].temps[image()]
+                : Math.max(t, FIN);
             jouer();
             ouvrir();
             BASCULES.slice(0, 4).forEach((b, i) =>
               gsap.set(jauges[i], {
-                scaleX: gsap.utils.clamp(0, 1, (t - b) / (BASCULES[i + 1] - b)),
+                scaleX: gsap.utils.clamp(
+                  0,
+                  1,
+                  (vu - b) / (BASCULES[i + 1] - b),
+                ),
               }),
             );
-            setEtape(BASCULES.findLastIndex((b) => t >= b));
+            setEtape(BASCULES.findLastIndex((b) => vu >= b));
             setEnService(t >= FIN + POSE + OUVERTURE);
           },
           scrollTrigger: {
             trigger: section.current,
             start: "top top",
             end: "bottom bottom",
-            scrub: 0.6,
+            scrub: 0.8,
           },
         });
         film
-          .to(etat, { t: FIN, duration: FIN })
+          .to(etat, { avance: 1, duration: FIN })
           .to(etat, { pose: 1, duration: POSE, ease: "power2.inOut" })
           .to(etat, { ouvre: 1, duration: OUVERTURE, ease: "power2.in" })
           .from(

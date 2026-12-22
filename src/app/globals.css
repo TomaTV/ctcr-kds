@@ -117,6 +117,26 @@
   );
 }
 
+/* Le grand logo de fin de page : le temps s'écoule au défilement et s'arrête
+   sur le quart, la forme du logo. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .minuteur {
+      view-timeline-name: --minuteur;
+    }
+    .minuteur .quart {
+      animation: minuter linear both;
+      animation-timeline: --minuteur;
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes minuter {
+  from {
+    --part: 1;
+  }
+}
+
 /* Plan de salle : debout sur mobile, couché dès que la place le permet. */
 .plan {
   aspect-ratio: 720 / 920;

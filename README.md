@@ -40,6 +40,10 @@ Chaque onglet a sa propre session Supabase anonyme ; le code la rattache à un r
 
 La base est partagée : après une démo, passer les bons à « Servi » et remettre les stocks depuis l'admin.
 
+## Scénarios de démo
+
+`npm run scenario -- service --cuisine` joue un service complet sur la base ; aussi `rush`, `rupture`, `retard`, puis `nettoyer`. Trame de présentation : [docs/scenarios.md](docs/scenarios.md).
+
 ## Stack
 
 - Next.js 16 (App Router), React 19, JavaScript, Tailwind 4
@@ -160,7 +164,7 @@ Limites actuelles, qui demandent une migration :
 1. Trancher les limites ci-dessus, puis écrire les migrations retenues
 2. Commande place par place (maquette prête, colonne à ajouter dans `lignes`)
 3. Code PIN par personne : table `personnel`, session rattachée à une personne
-4. Simulateur de rush : bouton dans l'admin et `npm run simulate`, qui envoient de fausses commandes en continu
+4. Simulateur de rush depuis l'admin (`npm run scenario` le fait déjà en ligne de commande)
 5. PWA (manifest, plein écran, écran toujours allumé) et déploiement Vercel
 6. Stock par ingrédient : tables `ingredients` et `fiches` (quantité par portion), portions possibles par plat, déduction des ingrédients à l'envoi. Spec en discussion, ne pas commencer sans validation de Thomas.
 

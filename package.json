@@ -9,7 +9,8 @@
     "lint": "eslint",
     "test": "vitest run",
     "format": "prettier --write .",
-    "db:push": "node --env-file=.env.local scripts/db-push.mjs"
+    "db:push": "node --env-file=.env.local scripts/db-push.mjs",
+    "scenario": "node --env-file=.env.local scripts/scenario.mjs"
   },
   "dependencies": {
     "@gsap/react": "^2.1.2",

@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Comptoir } from "@/components/Comptoir";
 import { Entete } from "@/components/Entete";
 import { Equipes } from "@/components/Equipes";
+import { Minuteur } from "@/components/Minuteur";
 import { Tournant } from "@/components/Tournant";
 import { Wordmark } from "@/components/Wordmark";
 import { IconArrowRight } from "@/components/icons";
@@ -68,17 +69,20 @@ export default function Accueil() {
         </section>
         <div className="h-3" />
 
-        <section className="mx-3 rounded-[2rem] bg-orange px-6 py-20 sm:px-14 sm:py-24">
-          <div className="mx-auto flex max-w-[80rem] flex-wrap items-end justify-between gap-10">
-            <h2 className="max-w-3xl text-[2.6rem] leading-none font-semibold tracking-tight sm:text-7xl">
-              Votre prochain service commence ici.
-            </h2>
+        <section className="mx-3 rounded-[2rem] bg-orange px-6 py-16 sm:px-14 sm:py-20">
+          <div className="mx-auto grid max-w-[80rem] items-center gap-12 lg:grid-cols-[1fr_auto]">
             <div>
-              <Action href="/connexion">Ouvrir la démo</Action>
-              <p className="mt-4 text-sm font-medium">
-                Salle 1111, cuisine 2222, admin 3333
-              </p>
+              <h2 className="max-w-3xl text-[2.6rem] leading-none font-semibold tracking-tight sm:text-7xl">
+                Votre prochain service commence ici.
+              </h2>
+              <div className="mt-10">
+                <Action href="/connexion">Ouvrir la démo</Action>
+                <p className="mt-4 text-sm font-medium">
+                  Salle 1111, cuisine 2222, admin 3333
+                </p>
+              </div>
             </div>
+            <Minuteur />
           </div>
         </section>
       </main>
