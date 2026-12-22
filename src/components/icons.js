@@ -162,3 +162,51 @@ export function IconSpark(props) {
     </Svg>
   );
 }
+
+export function IconSalle(props) {
+  return (
+    <Svg {...props}>
+      <path d="M3 4v16M3 13h4v7M21 4v16M21 13h-4v7M7 10h10M12 10v10" />
+    </Svg>
+  );
+}
+
+export function IconPlus(props) {
+  return (
+    <Svg {...props}>
+      <path d="M12 5v14M5 12h14" />
+    </Svg>
+  );
+}
+
+export function IconMinus(props) {
+  return (
+    <Svg {...props}>
+      <path d="M5 12h14" />
+    </Svg>
+  );
+}
+
+export function IconChevron(props) {
+  return (
+    <Svg {...props}>
+      <path d="m6 9 6 6 6-6" />
+    </Svg>
+  );
+}
+
+export function IconUndo(props) {
+  return (
+    <Svg {...props}>
+      <path d="M4 9h10a5.5 5.5 0 0 1 0 11H8M4 9l4.5-4.5M4 9l4.5 4.5" />
+    </Svg>
+  );
+}
+
+export function IconExit(props) {
+  return (
+    <Svg {...props}>
+      <path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4M4 12h11M11 8l4 4-4 4" />
+    </Svg>
+  );
+}

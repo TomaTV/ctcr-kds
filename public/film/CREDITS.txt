@@ -1,0 +1,17 @@
+Séquence 3D de la page d'accueil, composée et rendue sous Blender (Cycles).
+
+Modèles et éclairage HDRI : Poly Haven (https://polyhaven.com), licence CC0
+round_wooden_table_01, dining_chair_02, steel_frame_shelves_01, plastic_crate_02,
+CheeseBox_01, cardboard_box_01, brass_pan_01, brass_pot_01, wooden_cutting_board,
+wine_bottles_01, oil_tin, potted_plant_02, food_avocado_01, food_apple_01,
+food_lime_01, lemon, yellow_onion, sweet_potato, brown_photostudio_02
+
+Textures des plats, tirées de photos recadrées et étalonnées :
+margherita : "Awesome Neapolitan pizza at Bufalina", Bex.Walton, CC BY 2.0
+https://www.flickr.com/photos/7831824@N04/25613238417
+risotto : "Wild mushroom risotto with Greek oregano & Parmigiano cheese", SaucyGlo, CC BY 2.0
+https://www.flickr.com/photos/67238971@N04/6703097183
+salade : "Chicken Caesar salad - Auckland, New Zealand", Daderot, CC0
+https://commons.wikimedia.org/wiki/File:Chicken_Caesar_salad_-_Auckland,_New_Zealand.jpg
+
+CC BY 2.0 : https://creativecommons.org/licenses/by/2.0/

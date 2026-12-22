@@ -1,6 +1,1 @@
-<svg role="img" aria-labelledby="titre"
- viewBox="0 0 352 299" fill="none" xmlns="http://www.w3.org/2000/svg">
-<title id="titre">La Passe</title>
-<circle cx="148.615" cy="99.0769" r="99.0769" fill="#E8B32E"/>
-<path d="M330.257 233.538C213.858 269.781 146.38 279.68 21.231 274.864" stroke-width="42.4615" stroke-linecap="round" stroke="#121212"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64"><circle cx="32" cy="32" r="30" fill="#ff8a1f"/><path d="M32 32V9a23 23 0 0 1 23 23z" fill="#ffffff"/></svg>

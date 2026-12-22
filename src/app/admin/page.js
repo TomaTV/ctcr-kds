@@ -1,109 +1,189 @@
 "use client";
 
-import Link from "next/link";
-import { useEffect, useState } from "react";
-import { supabase } from "@/lib/supabase";
-import { useRole } from "@/components/useRole";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Avis } from "@/components/Avis";
+import { Barre } from "@/components/Barre";
+import { Garde } from "@/components/Garde";
+import { LigneCarte } from "@/components/LigneCarte";
+import { Onglets } from "@/components/Onglets";
+import { useDirect } from "@/components/useDirect";
+import { POSTES, pluriel } from "@/lib/commandes";
+import { ajuster, enClair, lirePlats, modifierPlat } from "@/lib/donnees";
 
 const ROLES = ["admin"];
+const TABLES = ["plats"];
+const MINIMUM = { stock: 0, prep_minutes: 1 };
+const STOCK_BAS = 5;
+const STOCK_DEPART = 10;
 
 export default function Admin() {
-  const role = useRole(ROLES);
-  const [plats, setPlats] = useState([]);
-  const [message, setMessage] = useState(null);
+  return <Garde roles={ROLES}>{(role) => <EcranAdmin role={role} />}</Garde>;
+}
 
-  useEffect(() => {
-    if (!role) return;
-    supabase
-      .from("plats")
-      .select("*")
-      .order("poste")
-      .order("nom")
-      .then(({ data, error }) => {
-        if (error) setMessage("✕ Carte non chargée : " + error.message);
-        else setPlats(data);
+function EcranAdmin({ role }) {
+  const { donnees: plats, lu, lien, recharger } = useDirect(TABLES, lirePlats);
+  const [poste, setPoste] = useState("tous");
+  const [avis, setAvis] = useState(null);
+  // Appuis sur + et − pas encore enregistrés : { "id/champ": delta }
+  const [deltas, setDeltas] = useState({});
+  const attente = useRef({});
+
+  const enregistrer = useCallback(
+    async (cle) => {
+      const { delta, minuteur } = attente.current[cle];
+      clearTimeout(minuteur);
+      delete attente.current[cle];
+      const [id, champ] = cle.split("/");
+      const { error } = await ajuster(id, champ, delta, MINIMUM[champ]);
+      if (error) recharger();
+      else await recharger();
+      setDeltas((d) => {
+        const { [cle]: total, ...autres } = d;
+        return total === delta ? autres : { ...autres, [cle]: total - delta };
       });
-  }, [role]);
+      if (error) setAvis({ erreur: true, texte: enClair(error) });
+    },
+    [recharger],
+  );
 
-  async function enregistrer(plat, champs) {
-    const { error } = await supabase
-      .from("plats")
-      .update(champs)
-      .eq("id", plat.id);
-    if (error) {
-      setMessage(`✕ ${plat.nom} : ${error.message}`);
-      return;
-    }
-    setPlats((ps) =>
-      ps.map((p) => (p.id === plat.id ? { ...p, ...champs } : p)),
-    );
-    setMessage(`✓ ${plat.nom} enregistré`);
+  // En quittant l'écran, les derniers appuis partent quand même.
+  useEffect(
+    () => () => {
+      for (const cle of Object.keys(attente.current)) enregistrer(cle);
+    },
+    [enregistrer],
+  );
+
+  function changer(plat, champ, pas) {
+    const cle = `${plat.id}/${champ}`;
+    if (plat[champ] + (deltas[cle] ?? 0) + pas < MINIMUM[champ]) return;
+    setDeltas((d) => ({ ...d, [cle]: (d[cle] ?? 0) + pas }));
+    const enCours = attente.current[cle];
+    clearTimeout(enCours?.minuteur);
+    attente.current[cle] = {
+      delta: (enCours?.delta ?? 0) + pas,
+      minuteur: setTimeout(() => enregistrer(cle), 600),
+    };
   }
 
-  if (!role) return null;
+  async function fixer(plat, champs, texte) {
+    const avant = Object.fromEntries(
+      Object.keys(champs).map((c) => [c, plat[c]]),
+    );
+    const { data, error } = await modifierPlat(plat.id, champs);
+    if (error) recharger();
+    else await recharger();
+    if (error || data.length === 0)
+      return setAvis({
+        erreur: true,
+        texte: error
+          ? enClair(error)
+          : "Cet accès ne peut pas modifier la carte.",
+      });
+    setAvis(
+      texte && {
+        texte,
+        annuler: () => {
+          setAvis(null);
+          fixer(plat, avant);
+        },
+      },
+    );
+  }
+
+  const suivis = (plats ?? []).filter((p) => p.actif && p.stock !== null);
+  const ruptures = suivis.filter((p) => p.stock === 0).length;
+  const bas = suivis.filter((p) => p.stock > 0 && p.stock <= STOCK_BAS).length;
 
   return (
-    <main className="mx-auto flex w-full max-w-3xl flex-col gap-6 p-4">
-      <div className="flex flex-wrap items-center gap-4">
-        <h1 className="text-2xl font-semibold">Admin</h1>
-        <Link href="/salle" className="underline">
-          Salle
-        </Link>
-        <Link href="/cuisine" className="underline">
-          Cuisine
-        </Link>
-      </div>
+    <>
+      <Barre ecran="admin" role={role} lien={lien} lu={lu} />
+      <main className="mx-auto w-full max-w-7xl flex-1 p-3 pb-28 sm:p-5 sm:pb-28">
+        <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-4 py-2">
+          <div>
+            <h1 className="text-4xl font-semibold tracking-tight">
+              Carte et stock
+            </h1>
+            {plats && (
+              <p className="mt-1 text-ardoise" role="status">
+                {ruptures + bas === 0
+                  ? "Aucun plat en rupture."
+                  : [
+                      ruptures > 0 && `${ruptures} en rupture`,
+                      bas > 0 && `${pluriel(bas, "plat")} bientôt à court`,
+                    ]
+                      .filter(Boolean)
+                      .join(", ")}
+              </p>
+            )}
+          </div>
+          <div className="w-full md:w-auto">
+            <Onglets
+              nom="Poste"
+              valeur={poste}
+              onChoisir={setPoste}
+              choix={[["tous", "Tout"], ...POSTES]}
+            />
+          </div>
+        </div>
 
-      {message && <p role="status">{message}</p>}
-
-      <table className="w-full text-left">
-        <thead>
-          <tr className="border-b border-noir">
-            <th className="py-2">Plat</th>
-            <th>Poste</th>
-            <th>Prép. (min)</th>
-            <th>Stock</th>
-          </tr>
-        </thead>
-        <tbody>
-          {plats.map((p) => (
-            <tr key={p.id} className="border-b border-noir/30">
-              <td className="py-2">{p.nom}</td>
-              <td className="capitalize">{p.poste}</td>
-              <td>
-                <input
-                  type="number"
-                  min="1"
-                  defaultValue={p.prep_minutes}
-                  aria-label={`Temps de préparation de ${p.nom}`}
-                  onBlur={(e) => {
-                    const v = Number(e.target.value);
-                    if (v > 0 && v !== p.prep_minutes)
-                      enregistrer(p, { prep_minutes: v });
-                  }}
-                  className="h-11 w-20 rounded border border-noir bg-white px-2"
-                />
-              </td>
-              <td>
-                <input
-                  type="number"
-                  min="0"
-                  defaultValue={p.stock ?? ""}
-                  placeholder="non suivi"
-                  aria-label={`Stock de ${p.nom}`}
-                  onBlur={(e) => {
-                    const v =
-                      e.target.value === "" ? null : Number(e.target.value);
-                    if (v !== p.stock && (v === null || v >= 0))
-                      enregistrer(p, { stock: v });
-                  }}
-                  className="h-11 w-24 rounded border border-noir bg-white px-2"
-                />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </main>
+        {POSTES.filter(([id]) => poste === "tous" || poste === id).map(
+          ([id, nom]) => (
+            <section key={id} className="mt-5">
+              <h2 className="px-2 text-xl font-semibold tracking-tight">
+                {nom}
+              </h2>
+              <ul className="mt-2 grid items-start gap-2 md:grid-cols-2 xl:grid-cols-3">
+                {(plats ?? [])
+                  .filter((p) => p.poste === id)
+                  .map((p) => (
+                    <LigneCarte
+                      key={p.id}
+                      plat={p}
+                      stock={
+                        p.stock === null
+                          ? null
+                          : p.stock + (deltas[`${p.id}/stock`] ?? 0)
+                      }
+                      prep={
+                        p.prep_minutes + (deltas[`${p.id}/prep_minutes`] ?? 0)
+                      }
+                      enregistre={
+                        !(`${p.id}/stock` in deltas) &&
+                        !(`${p.id}/prep_minutes` in deltas)
+                      }
+                      bas={STOCK_BAS}
+                      onStock={(pas) => changer(p, "stock", pas)}
+                      onPrep={(pas) => changer(p, "prep_minutes", pas)}
+                      onRupture={() =>
+                        fixer(p, { stock: 0 }, `${p.nom} en rupture`)
+                      }
+                      onSuivi={(suivre) =>
+                        fixer(
+                          p,
+                          { stock: suivre ? STOCK_DEPART : null },
+                          suivre
+                            ? `${p.nom} : stock suivi, ${STOCK_DEPART} portions`
+                            : `${p.nom} : stock non suivi`,
+                        )
+                      }
+                      onActif={(actif) =>
+                        fixer(
+                          p,
+                          { actif },
+                          actif
+                            ? `${p.nom} de retour à la carte`
+                            : `${p.nom} retiré de la carte`,
+                        )
+                      }
+                    />
+                  ))}
+              </ul>
+            </section>
+          ),
+        )}
+      </main>
+      <Avis avis={avis} onFermer={() => setAvis(null)} className="bottom-4" />
+    </>
   );
 }

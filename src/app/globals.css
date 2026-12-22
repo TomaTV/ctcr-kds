@@ -1,94 +1,245 @@
 @import "tailwindcss";
 @import "../../brand/tokens.css";
 
-@theme inline {
-  --font-sans: var(--lp-font-sans);
-  --font-marque: var(--lp-font-marque);
-  --font-mono: var(--lp-font-mono);
+@layer base {
+  body {
+    background: var(--color-faience);
+    color: var(--color-encre);
+  }
 
-  --color-creme: var(--lp-creme);
-  --color-noir: var(--lp-noir);
-  --color-safran: var(--lp-safran);
-  --color-statut-ok: var(--lp-statut-ok);
-  --color-statut-bientot: var(--lp-statut-bientot);
-  --color-statut-retard: var(--lp-statut-retard);
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titre);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
 
-  --radius-sm: var(--lp-rayon-chip);
-  --radius-md: var(--lp-rayon-touche);
-  --radius-lg: var(--lp-rayon-carte);
-  --radius-xl: var(--lp-rayon-panneau);
-  --radius-2xl: var(--lp-rayon-panneau);
-}
+  button:not(:disabled) {
+    cursor: pointer;
+  }
 
-/* Échelle typographique du design system. Les classes text-* de Tailwind
-   restent inchangées tant que les écrans salle, cuisine et admin ne sont pas
-   refaits. */
-@utility lp-texte-xs {
-  font-size: var(--lp-texte-xs);
-  line-height: 1.5;
-}
-@utility lp-texte-sm {
-  font-size: var(--lp-texte-sm);
-  line-height: 1.5;
-}
-@utility lp-texte-base {
-  font-size: var(--lp-texte-base);
-  line-height: 1.5;
-}
-@utility lp-texte-lg {
-  font-size: var(--lp-texte-lg);
-  line-height: 1.35;
-}
-@utility lp-texte-xl {
-  font-size: var(--lp-texte-xl);
-  line-height: 1.25;
-}
-@utility lp-texte-2xl {
-  font-size: var(--lp-texte-2xl);
-  line-height: 1.15;
-}
-@utility lp-texte-3xl {
-  font-size: var(--lp-texte-3xl);
-  line-height: 1.15;
-}
-@utility lp-texte-4xl {
-  font-size: var(--lp-texte-4xl);
-  line-height: 1.05;
+  :focus-visible {
+    outline: 3px solid var(--color-encre);
+    outline-offset: 3px;
+  }
+
+  .sur-sombre :focus-visible {
+    outline-color: var(--color-white);
+  }
 }
 
-html {
-  scroll-behavior: smooth;
+@layer components {
+  .btn {
+    display: inline-flex;
+    min-height: 3.5rem;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+    border: 2px solid transparent;
+    border-radius: 999px;
+    padding-inline: 1.5rem;
+    font-size: 1.125rem;
+    font-weight: 700;
+    transition:
+      background-color 120ms,
+      color 120ms,
+      transform 120ms;
+  }
+  .btn:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+  .btn:disabled {
+    background: var(--color-brume);
+    border-color: var(--color-brume);
+    color: var(--color-encre);
+  }
+  .btn-orange {
+    background: var(--color-orange);
+    color: var(--color-encre);
+  }
+  .btn-orange:hover:not(:disabled) {
+    background: var(--color-orange-fonce);
+  }
+  .btn-contour {
+    border-color: currentColor;
+  }
+  .btn-contour:hover:not(:disabled) {
+    background: color-mix(in srgb, currentColor 10%, transparent);
+  }
+  .btn-encre {
+    background: var(--color-encre);
+    color: var(--color-white);
+  }
+  .btn-encre:hover:not(:disabled) {
+    background: var(--color-nuit);
+  }
+  .champ {
+    display: block;
+    width: 100%;
+    min-height: 3.5rem;
+    border: 2px solid var(--color-brume);
+    border-radius: var(--radius-md);
+    background: var(--color-white);
+    padding-inline: 1rem;
+  }
+  .champ:focus {
+    border-color: var(--color-encre);
+  }
+  .btn-blanc {
+    background: var(--color-white);
+    color: var(--color-encre);
+  }
+  .btn-blanc:hover:not(:disabled) {
+    background: var(--color-orange-pale);
+  }
+
+  /* Chaque barre démarre à son heure et toutes finissent au même instant. */
+  .barre-frise {
+    transform-origin: left;
+    animation: pousser var(--duree) linear var(--delai) both;
+  }
 }
 
-body {
-  background: var(--lp-fond);
-  color: var(--lp-encre);
+/* Le quart du logo, en part de tour : 0.25 = le logo. */
+@property --part {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0.25;
+}
+.quart {
+  position: absolute;
+  inset: 11.67%;
+  border-radius: 999px;
+  background: conic-gradient(
+    var(--quart, var(--color-white)) calc(var(--part) * 360deg),
+    transparent calc(var(--part) * 360deg + 0.3deg)
+  );
 }
 
-:focus-visible {
-  outline: var(--lp-focus-epaisseur) solid var(--lp-focus);
-  outline-offset: var(--lp-focus-decalage);
+/* Plan de salle : debout sur mobile, couché dès que la place le permet. */
+.plan {
+  aspect-ratio: 720 / 920;
+}
+.plan-cuisine {
+  inset: 4% 6% auto;
+  height: 5%;
+}
+.plan-entree {
+  right: 8%;
+  bottom: 1%;
+}
+.table-plan,
+.siege {
+  left: calc(var(--x) / 720 * 100%);
+  top: calc(var(--y) / 960 * 100%);
+}
+.table-plan {
+  width: calc(var(--w) / 720 * 100%);
+  height: calc(var(--h) / 960 * 100%);
+}
+.siege {
+  width: 4.4%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+}
+@media (min-width: 48rem) {
+  .plan {
+    aspect-ratio: 920 / 560;
+  }
+  .plan-cuisine {
+    inset: 7% auto 7% 3.5%;
+    width: 5%;
+    height: auto;
+    writing-mode: sideways-lr;
+  }
+  .plan-entree {
+    right: 2.5%;
+    bottom: 3%;
+  }
+  .table-plan,
+  .siege {
+    left: calc((var(--y) - 20) / 920 * 100%);
+    top: calc(var(--x) / 720 * 100%);
+  }
+  .table-plan {
+    width: calc(var(--h) / 920 * 100%);
+    height: calc(var(--w) / 720 * 100%);
+  }
+  .siege {
+    width: 3%;
+  }
 }
 
-.sur-noir :focus-visible {
-  outline-color: var(--lp-focus-sombre);
+/* Bons du hero : une file, un rang par bon. */
+.comptoir {
+  --bon: min(19.5rem, 78vw);
+  --ecart: 0.75rem;
+}
+.bon {
+  width: var(--bon);
+  translate: calc(var(--rang) * (var(--bon) + var(--ecart))) 0;
+}
+@media (min-width: 64rem) {
+  .comptoir {
+    --ecart: 1rem;
+    --bon: calc((100% - 2 * var(--ecart)) / 3);
+  }
+  .bon {
+    translate: calc(var(--rang) * (100% + var(--ecart))) 0;
+  }
 }
 
-::selection {
-  background: var(--lp-accent);
-  color: var(--lp-sur-accent);
+.arrive {
+  animation: arriver 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes arriver {
+  from {
+    opacity: 0;
+    transform: translateY(-1.5rem);
+  }
+}
+
+@keyframes pousser {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Code PIN : l'assiette du logo se remplit d'un quart par chiffre. */
+.assiette-pin .quart {
+  transition: --part 220ms ease-out;
+}
+.assiette-pin.refus {
+  animation: refuser 0.35s ease-in-out;
+}
+@keyframes refuser {
+  25%,
+  75% {
+    transform: translateX(-0.6rem);
+  }
+  50% {
+    transform: translateX(0.6rem);
+  }
+}
+.assiette-attente {
+  animation: tourner 1.1s linear infinite;
+}
+@keyframes tourner {
+  to {
+    transform: rotate(1turn);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
     transition-duration: 0.01ms !important;
+  }
+  .assiette-attente {
+    animation: none !important;
   }
 }
